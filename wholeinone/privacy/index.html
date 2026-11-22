@@ -1,93 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Whole in One — Privacy policy</title>
-<meta name="description" content="Privacy policy for Whole in One.">
-<meta name="theme-color" content="#43547a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Whole in One</title>
+<meta name="description" content="Whole in One privacy policy: your lists stay on your phone, no tracking.">
+<meta name="theme-color" content="#f6f4fb">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SLFMD.AI">
-<meta property="og:title" content="Whole in One — Privacy policy">
-<meta property="og:description" content="Privacy policy for Whole in One.">
+<meta property="og:title" content="Privacy policy · Whole in One">
+<meta property="og:description" content="Whole in One privacy policy: your lists stay on your phone, no tracking.">
 <meta property="og:image" content="https://slfmd.ai/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<style>@font-face{font-family:Sora;font-style:normal;font-weight:300;font-display:swap;src:url(../../fonts/sora-300.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/sora-400.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/sora-500.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/sora-600.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/sora-700.woff2) format('woff2')}
+/* VOICE  a one-person studio, calm and sure of its craft; the statue speaks before the words do
+   IDEA   chiselled out of stone: the brand's sculptor carving himself is the home page; the app shown whole and clean
+   PICTURE the low-poly gold statue on bare white; real app screens in thin, true-to-life phones on one flat yellow field
+   COLOUR white ground, near-black ink, the app's yellow as one flat field, a faint lavender only in the top bar
+   TYPE   Sora throughout (the brand font): 700 for titles, 600 spaced capitals for the wordmark, 400 for text
+   LAYOUT studio home: statue hero, the name, apps, in the works, the studio, contact. App page: its own story */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#111216,#f2f1ec);--soft:light-dark(#585b66,#a8aab3);
+  --line:light-dark(#e8e7e2,#25272d);--card:light-dark(#f7f6f2,#16181c);
+  --bar:light-dark(#f6f4fb,#16141d);--bar-line:light-dark(#e7e2f4,#2a2537);--bar-ink:light-dark(#4b4560,#bdb6d3);
+  --yel:#ffd43b;--yel-ink:#1b1a12;--btn:light-dark(#111216,#f2f1ec);--btn-ink:light-dark(#ffffff,#111216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(30px,4vw,50px);max-width:20ch}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.25;font-weight:600}
+p{margin:0}
+.lede{font-size:clamp(16px,1.45vw,19px);color:var(--soft);max-width:48ch;margin-top:20px;text-wrap:pretty}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.muted{color:var(--soft)}
+/* top bar: a faint lavender */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bar) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bar-line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 16px Sora,sans-serif;letter-spacing:.24em}
+.brand img{height:34px;width:auto}
+.mark-w{display:none}
+@media (prefers-color-scheme:dark){.mark-b{display:none}.mark-w{display:block}}
+:root[data-theme=light] .mark-b{display:block}:root[data-theme=light] .mark-w{display:none}
+:root[data-theme=dark] .mark-b{display:none}:root[data-theme=dark] .mark-w{display:block}
+.links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--bar-ink);padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{color:var(--ink);border-bottom-color:var(--yel)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--bar-line);background:var(--bg)}
+.lang button{font:600 12.5px Sora,sans-serif;letter-spacing:.06em;border:0;background:transparent;color:var(--bar-ink);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Sora,sans-serif;text-decoration:none;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2fb36b}
+/* a phone: thin true-to-life bezel, the screenshot whole */
+.phone{width:var(--w,250px);flex:none;padding:calc(var(--w,250px)*.028);border-radius:calc(var(--w,250px)*.165);background:#0b0b0d;
+  box-shadow:0 0 0 1px #9a9ca3,0 0 0 2px #2a2b30,0 28px 56px -18px rgba(30,26,0,.38),0 8px 18px -8px rgba(30,26,0,.25)}
+.phone img{width:100%;height:auto;aspect-ratio:640/1387;object-fit:contain;border-radius:calc(var(--w,250px)*.138);background:#f2f3f7}
+/* footer */
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{font:600 13px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--soft);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.links a:not(.keep){display:none}.links{gap:10px}.nav .wrap{gap:10px;flex-wrap:nowrap}.brand{font-size:13px;letter-spacing:.1em;gap:8px}.brand img{height:28px}.links a{font-size:13.5px}.lang button{padding:5px 7px;min-height:30px;font-size:11.5px}}
+
+.doc{padding-top:clamp(40px,6vw,88px)}
+.doc .wrap{max-width:780px}
+.doc h1{font-size:clamp(36px,5.2vw,64px);margin-bottom:14px}
+.doc h2{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em;margin:44px 0 10px;max-width:none}
+.doc p,.doc li,.doc dd{color:var(--soft);font-size:16.5px;line-height:1.72;text-wrap:pretty}
+.doc p+p{margin-top:12px}
+.doc a{color:var(--ink);text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px}
+.doc strong{color:var(--ink);font-weight:600}
+.doc .date{font-size:14px;color:var(--soft);margin-bottom:28px}
+.doc .back{display:inline-flex;margin-bottom:28px;font-size:14px;font-weight:600;text-decoration:none;color:var(--soft)}
+.doc .back:hover{color:var(--ink)}
+.doc .short{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:14px;padding:18px 20px;margin:22px 0 8px}
+.doc .short p{color:var(--ink)}
+.doc.wide .wrap{max-width:1200px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.tiles a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);transition:border-color .15s,transform .15s}
+.tiles a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tiles h3{font-size:18px}
+.tiles p{font-size:15px;line-height:1.55}
+.tiles .addr{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin:0}
+.facts dt{font-weight:600}
+.facts dd{margin:0}
+.steps{display:grid;gap:14px;margin-top:28px}
+.steps>div{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.steps h2{margin:0 0 6px;font-size:19px}
+.invite{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.invite [hidden]{display:none}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.mark{display:block;height:84px;width:auto;margin-bottom:22px}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
-<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
-<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></symbol>
-<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
-<symbol id="i-hammer" viewBox="0 0 24 24"><path d="m14 6 4 4M11.5 8.5l-7 7a1.8 1.8 0 0 0 2.5 2.5l7-7"/><path d="m12 5 3-2 6 6-2 3-3-1-3-3Z"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
-<symbol id="i-type" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
-<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
-<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
-<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9S10.5 4 8 4.5 7.5 9 12 9Zm0 0s1.5-5 4-4.5S16.5 9 12 9Z"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
-<symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.3a2.4 2.4 0 0 1-4.2.9L14.5 15h-5l-1.4 2.1a2.4 2.4 0 0 1-4.2-.9l-.8-3.3A4 4 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-</svg>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-<a class="brand" href="/" aria-label="SLFMD.AI home"><img src="/assets/mark-96.png" alt=""><span>SLFMD.AI</span></a>
-<nav aria-label="Main"><a href="/#apps">Apps</a><a href="/wholeinone/" aria-current="page" class="hide-sm">Whole in One</a><a href="/contact/">Contact</a><a class="cta" href="https://ko-fi.com/slfmdai" rel="noopener"><svg class="icon"><use href="#i-coffee"/></svg><span class="hide-sm">Support</span></a></nav>
-</header>
-<main id="main">
-<p><a href="/wholeinone/">← Whole in One</a></p>
-<h1>Whole in One — Privacy policy</h1>
-<p>Last updated: 12 November 2026</p>
-<p><strong>Short version: your lists stay on your phone (and, on iPhone, in your own iCloud). No tracking. Anonymous crash and speed reports help us fix bugs; they are not linked to you.</strong></p>
-<h2>What stays on your phone</h2>
-<p>Everything you add (items, people, ratings, notes, watched episodes, settings, an imported Netflix file) is stored only on your device. We cannot see it. Deleting the app deletes it. You can export a copy from Settings › Export my data.</p>
-<h2>What leaves your phone</h2>
-<p>When you search for a film, show, game, book or place, the words you typed are sent to public catalogs to find the title, its cover and details: The Movie Database (TMDB), TVmaze, the Steam store, Wikipedia / Wikidata, Open Library, AniList and the Bibliothèque nationale de France. Some searches (games from IGDB, book series, places, prices of a product link you add, game suggestions) go through our own small catalog server, which forwards the search and keeps nothing about you: no profile, no list, no log of who asked. As with any internet request, these services receive your IP address. Their own privacy policies apply. Covers are loaded from those services' image servers. Your lists, contacts and notes are never sent.</p>
-<h2>Crash and speed reports</h2>
-<p>The app uses Expo Observe (by Expo) to send anonymous reports when it crashes or starts slowly: the crash or error, timings, the app version, the phone model and system version (iOS or Android), a random identifier for this installation, and which screens were open. These reports are not linked to you, contain none of your lists, and are not used for advertising or tracking. They are only used to find and fix bugs.</p>
-<h2>iCloud sync (iPhone)</h2>
-<p>If iCloud is on for your iPhone, the app keeps a copy of your lists in your own iCloud account, in a private area that only Whole in One on your devices can read, so your lists appear on your other iPhones and iPads signed into the same Apple ID. This copy is stored by Apple under your Apple ID; we have no access to it and no server of our own. You can switch it off in Settings › iCloud sync; deleting the app's data in iCloud settings removes the copy.</p>
-<h2>Android backup</h2>
-<p>On Android, your phone's own backup (if you have it on, in your Google account) can include the app's data, so your lists come back when you set up a new phone. That copy is kept by Google under your account; we have no access to it.</p>
-<h2>Sagas and show status</h2>
-<p>To show which films, shows, games and books belong to the same saga, and whether a show has ended, the app sends the catalog identifiers of titles in your lists (for example the Wikidata number of "Star Wars") to Wikidata, TMDB or TVmaze. It does not send your lists, ratings or notes.</p>
-<h2>Notifications</h2>
-<p>If you turn on running-low reminders, the app schedules them on your phone. They are not sent through any server.</p>
-<h2>Links you open</h2>
-<p>Buttons such as "Open in IMDb" or "Open Viewing activity" open other websites in your browser. Those sites have their own policies.</p>
-<h2>Children</h2>
-<p>The app is not directed at children under 13 and collects no personal data from anyone; crash reports are anonymous.</p>
-<h2>Changes</h2>
-<p>If the app ever adds an account or ads, this policy will be updated before that version is released, and the change will be described in the release notes.</p>
-<h2>Contact</h2>
-<p><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></p>
-</main>
-</main>
-</main>
-</main>
-</main>
-<footer>
-<div class="cols">
-<div><div class="sign"><img src="/assets/mark-96.png" alt=""><strong>SLFMD.AI</strong></div><p style="margin:10px 0 0">Self-made software from Barcelona. Small, careful apps, carved one detail at a time.</p>
-<div class="social"><a href="mailto:contact@slfmd.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a><a href="https://ko-fi.com/slfmdai" rel="noopener" aria-label="Ko-fi"><svg class="icon"><use href="#i-coffee"/></svg></a></div></div>
-<div><h3>Apps</h3><ul><li><a href="/wholeinone/">Whole in One</a></li><li><a href="/wholeinone/support/">Help</a></li><li><a href="/wholeinone/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
-<div><h3>Studio</h3><ul><li><a href="/#studio">About</a></li><li><a href="/#next">In the works</a></li><li><a href="https://ko-fi.com/slfmdai" rel="noopener">Buy me a coffee</a></li></ul></div>
-<div><h3>Connect</h3><ul><li><a href="/contact/">Contact</a></li><li><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></li></ul></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../" aria-label="SLFMD.AI"><img class="mark-b" src="../../img/mark-black.webp" alt=""><img class="mark-w" src="../../img/mark-white.webp" alt="">SLFMD.AI</a>
+  <nav class="links" aria-label="Main">
+    <a href="../../" data-i="nav.studio">Studio</a>
+    <a class="keep" href="../../wholeinone/" aria-current="page">Whole in One</a>
+    <a href="../../#works" data-i="nav.works">In the works</a>
+    <a href="../../contact/" data-i="nav.contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button></div>
+  </nav>
+</div></header>
+<main class="band doc"><div class="wrap"><div data-lang="en"><a class="back" href="../">← Whole in One</a>
+<h1>Privacy policy</h1>
+<p class="date">Last updated: 12 November 2026</p>
+<div class="short"><p><strong>Short version:</strong> your lists stay on your phone (and, on iPhone, in your own iCloud). No tracking. Anonymous crash and speed reports help us fix bugs; they are not linked to you.</p></div>
+<h2>What stays on your phone</h2><p>Everything you add (items, people, ratings, notes, watched episodes, settings, an imported Netflix file) is stored only on your device. We cannot see it. Deleting the app deletes it. You can export a copy from Settings › Export my data.</p>
+<h2>What leaves your phone</h2><p>When you search for a film, show, game, book or place, the words you typed are sent to public catalogs to find the title, its cover and details: The Movie Database (TMDB), TVmaze, the Steam store, Wikipedia / Wikidata, Open Library, AniList and the Bibliothèque nationale de France. Some searches (games from IGDB, book series, places, prices of a product link you add, game suggestions) go through our own small catalog server, which forwards the search and keeps nothing about you: no profile, no list, no log of who asked. As with any internet request, these services receive your IP address. Their own privacy policies apply. Covers are loaded from those services' image servers. Your lists, contacts and notes are never sent.</p>
+<h2>Crash and speed reports</h2><p>The app uses Expo Observe (by Expo) to send anonymous reports when it crashes or starts slowly: the crash or error, timings, the app version, the phone model and system version (iOS or Android), a random identifier for this installation, and which screens were open. These reports are not linked to you, contain none of your lists, and are not used for advertising or tracking. They are only used to find and fix bugs.</p>
+<h2>iCloud sync (iPhone)</h2><p>If iCloud is on for your iPhone, the app keeps a copy of your lists in your own iCloud account, in a private area that only Whole in One on your devices can read, so your lists appear on your other iPhones and iPads signed into the same Apple ID. This copy is stored by Apple under your Apple ID; we have no access to it and no server of our own. You can switch it off in Settings › iCloud sync; deleting the app's data in iCloud settings removes the copy.</p>
+<h2>Android backup</h2><p>On Android, your phone's own backup (if you have it on, in your Google account) can include the app's data, so your lists come back when you set up a new phone. That copy is kept by Google under your account; we have no access to it.</p>
+<h2>Sagas and show status</h2><p>To show which films, shows, games and books belong to the same saga, and whether a show has ended, the app sends the catalog identifiers of titles in your lists (for example the Wikidata number of “Star Wars”) to Wikidata, TMDB or TVmaze. It does not send your lists, ratings or notes.</p>
+<h2>Notifications</h2><p>If you turn on running-low reminders, the app schedules them on your phone. They are not sent through any server.</p>
+<h2>Links you open</h2><p>Buttons such as “Open in IMDb” or “Open Viewing activity” open other websites in your browser. Those sites have their own policies.</p>
+<h2>Children</h2><p>The app is not directed at children under 13 and collects no personal data from anyone; crash reports are anonymous.</p>
+<h2>Changes</h2><p>If the app ever adds an account or ads, this policy will be updated before that version is released, and the change will be described in the release notes.</p>
+<h2>Contact</h2><p><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></p></div><div data-lang="fr" hidden><a class="back" href="../">← Whole in One</a>
+<h1>Politique de confidentialité</h1>
+<p class="date">Dernière mise à jour : 12 novembre 2026. En cas de différence entre les versions, la version anglaise fait foi.</p>
+<div class="short"><p><strong>En bref :</strong> vos listes restent sur votre téléphone (et, sur iPhone, dans votre propre iCloud). Aucun pistage. Des rapports anonymes de plantage et de vitesse nous aident à corriger les bugs ; ils ne sont pas liés à vous.</p></div>
+<h2>Ce qui reste sur votre téléphone</h2><p>Tout ce que vous ajoutez (éléments, personnes, notes, commentaires, épisodes vus, réglages, un fichier Netflix importé) est stocké uniquement sur votre appareil. Nous ne pouvons pas le voir. Supprimer l'app le supprime. Vous pouvez en exporter une copie depuis Réglages › Exporter mes données.</p>
+<h2>Ce qui quitte votre téléphone</h2><p>Quand vous cherchez un film, une série, un jeu, un livre ou un lieu, les mots tapés sont envoyés à des catalogues publics pour trouver le titre, son affiche et ses détails : The Movie Database (TMDB), TVmaze, le Steam store, Wikipédia / Wikidata, Open Library, AniList et la Bibliothèque nationale de France. Certaines recherches (jeux d'IGDB, séries de livres, lieux, prix d'un lien produit que vous ajoutez, suggestions de jeux) passent par notre petit serveur de catalogue, qui transmet la recherche et ne garde rien sur vous : ni profil, ni liste, ni trace de qui a demandé. Comme pour toute requête sur internet, ces services reçoivent votre adresse IP. Leurs propres politiques de confidentialité s'appliquent. Les affiches sont chargées depuis les serveurs d'images de ces services. Vos listes, contacts et notes ne sont jamais envoyés.</p>
+<h2>Rapports de plantage et de vitesse</h2><p>L'app utilise Expo Observe (par Expo) pour envoyer des rapports anonymes quand elle plante ou démarre lentement : le plantage ou l'erreur, des durées, la version de l'app, le modèle du téléphone et la version du système (iOS ou Android), un identifiant aléatoire pour cette installation, et les écrans ouverts. Ces rapports ne sont pas liés à vous, ne contiennent aucune de vos listes et ne servent ni à la publicité ni au pistage. Ils servent uniquement à trouver et corriger des bugs.</p>
+<h2>Synchro iCloud (iPhone)</h2><p>Si iCloud est activé sur votre iPhone, l'app garde une copie de vos listes dans votre propre compte iCloud, dans un espace privé que seul Whole in One sur vos appareils peut lire, pour que vos listes apparaissent sur vos autres iPhone et iPad connectés au même identifiant Apple. Cette copie est stockée par Apple sous votre identifiant Apple ; nous n'y avons pas accès et n'avons aucun serveur à nous pour cela. Vous pouvez la désactiver dans Réglages › Synchro iCloud ; supprimer les données de l'app dans les réglages iCloud efface la copie.</p>
+<h2>Sauvegarde Android</h2><p>Sur Android, la sauvegarde de votre téléphone (si elle est activée, dans votre compte Google) peut inclure les données de l'app, pour que vos listes reviennent sur un nouveau téléphone. Cette copie est conservée par Google sous votre compte ; nous n'y avons pas accès.</p>
+<h2>Sagas et statut des séries</h2><p>Pour montrer quels films, séries, jeux et livres font partie d'une même saga, et si une série est terminée, l'app envoie les identifiants de catalogue des titres de vos listes (par exemple le numéro Wikidata de « Star Wars ») à Wikidata, TMDB ou TVmaze. Elle n'envoie ni vos listes, ni vos notes, ni vos commentaires.</p>
+<h2>Notifications</h2><p>Si vous activez les rappels de produits qui manquent, l'app les programme sur votre téléphone. Ils ne passent par aucun serveur.</p>
+<h2>Liens que vous ouvrez</h2><p>Des boutons comme « Ouvrir dans IMDb » ou « Ouvrir l'activité de visionnage » ouvrent d'autres sites dans votre navigateur. Ces sites ont leurs propres politiques.</p>
+<h2>Enfants</h2><p>L'app ne s'adresse pas aux enfants de moins de 13 ans et ne collecte aucune donnée personnelle de personne ; les rapports de plantage sont anonymes.</p>
+<h2>Modifications</h2><p>Si l'app ajoute un jour un compte ou de la publicité, cette politique sera mise à jour avant la sortie de cette version, et le changement sera décrit dans les notes de version.</p>
+<h2>Contact</h2><p><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></p></div><div data-lang="es" hidden><a class="back" href="../">← Whole in One</a>
+<h1>Política de privacidad</h1>
+<p class="date">Última actualización: 12 de noviembre de 2026. Si las versiones difieren, prevalece la versión en inglés.</p>
+<div class="short"><p><strong>En resumen:</strong> tus listas se quedan en tu móvil (y, en iPhone, en tu propio iCloud). Sin rastreo. Informes anónimos de fallos y velocidad nos ayudan a corregir errores; no están vinculados a ti.</p></div>
+<h2>Lo que se queda en tu móvil</h2><p>Todo lo que añades (elementos, personas, valoraciones, notas, episodios vistos, ajustes, un archivo de Netflix importado) se guarda solo en tu dispositivo. No podemos verlo. Al borrar la app se borra. Puedes exportar una copia desde Ajustes › Exportar mis datos.</p>
+<h2>Lo que sale de tu móvil</h2><p>Cuando buscas una peli, serie, juego, libro o lugar, las palabras que escribes se envían a catálogos públicos para encontrar el título, su portada y detalles: The Movie Database (TMDB), TVmaze, la tienda Steam, Wikipedia / Wikidata, Open Library, AniList y la Bibliothèque nationale de France. Algunas búsquedas (juegos de IGDB, sagas de libros, lugares, precios de un enlace de producto que añades, sugerencias de juegos) pasan por nuestro pequeño servidor de catálogo, que reenvía la búsqueda y no guarda nada sobre ti: ni perfil, ni lista, ni registro de quién preguntó. Como en cualquier petición en internet, esos servicios reciben tu dirección IP. Se aplican sus propias políticas de privacidad. Las portadas se cargan desde los servidores de imágenes de esos servicios. Tus listas, contactos y notas nunca se envían.</p>
+<h2>Informes de fallos y velocidad</h2><p>La app usa Expo Observe (de Expo) para enviar informes anónimos cuando falla o arranca despacio: el fallo o error, tiempos, la versión de la app, el modelo del móvil y la versión del sistema (iOS o Android), un identificador aleatorio de esta instalación y qué pantallas estaban abiertas. Estos informes no están vinculados a ti, no contienen ninguna de tus listas y no se usan para publicidad ni rastreo. Solo sirven para encontrar y corregir errores.</p>
+<h2>Sincronización con iCloud (iPhone)</h2><p>Si iCloud está activado en tu iPhone, la app guarda una copia de tus listas en tu propia cuenta de iCloud, en un espacio privado que solo Whole in One en tus dispositivos puede leer, para que tus listas aparezcan en tus otros iPhone y iPad con el mismo Apple ID. Esta copia la guarda Apple bajo tu Apple ID; no tenemos acceso a ella ni servidor propio para ello. Puedes desactivarla en Ajustes › Sincronización con iCloud; borrar los datos de la app en los ajustes de iCloud elimina la copia.</p>
+<h2>Copia de seguridad en Android</h2><p>En Android, la copia de seguridad del móvil (si la tienes activada, en tu cuenta de Google) puede incluir los datos de la app, para que tus listas vuelvan al configurar un móvil nuevo. Esa copia la guarda Google bajo tu cuenta; no tenemos acceso a ella.</p>
+<h2>Sagas y estado de las series</h2><p>Para mostrar qué pelis, series, juegos y libros pertenecen a la misma saga, y si una serie ha terminado, la app envía los identificadores de catálogo de los títulos de tus listas (por ejemplo el número de Wikidata de «Star Wars») a Wikidata, TMDB o TVmaze. No envía tus listas, valoraciones ni notas.</p>
+<h2>Notificaciones</h2><p>Si activas los avisos de lo que se acaba, la app los programa en tu móvil. No pasan por ningún servidor.</p>
+<h2>Enlaces que abres</h2><p>Botones como «Abrir en IMDb» o «Abrir actividad de visionado» abren otras webs en tu navegador. Esas webs tienen sus propias políticas.</p>
+<h2>Menores</h2><p>La app no está dirigida a menores de 13 años y no recoge datos personales de nadie; los informes de fallos son anónimos.</p>
+<h2>Cambios</h2><p>Si la app añade algún día una cuenta o publicidad, esta política se actualizará antes de publicar esa versión, y el cambio se describirá en las notas de la versión.</p>
+<h2>Contacto</h2><p><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></p></div></div></main>
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="../../"><img class="mark-b" src="../../img/mark-black.webp" alt=""><img class="mark-w" src="../../img/mark-white.webp" alt="">SLFMD.AI</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:15px" data-i="f.tag">Self-made software from Barcelona.</p></div>
+  <div><h4 data-i="f.apps">Apps</h4><ul><li><a href="../../wholeinone/">Whole in One</a></li><li><a href="../../wholeinone/support/" data-i="f.help">Help</a></li><li><a href="../../wholeinone/privacy/" data-i="f.privacy">Privacy</a></li></ul></div>
+  <div><h4 data-i="f.studio">Studio</h4><ul><li><a href="../../#story" data-i="f.about">About</a></li><li><a href="../../#works" data-i="nav.works">In the works</a></li><li><a href="../../terms/" data-i="f.terms">Terms of use</a></li></ul></div>
+  <div><h4 data-i="f.connect">Connect</h4><ul><li><a href="../../contact/" data-i="nav.contact">Contact</a></li><li><a href="https://www.instagram.com/slfmd.app/">Instagram</a></li><li><a href="https://ko-fi.com/slfmdai" data-i="f.coffee">Buy me a coffee</a></li></ul></div>
 </div>
-<div class="sign">© 2026 SLFMD.AI · Made in Barcelona by Ariel</div>
+<div class="wrap legal"><span data-i="f.legal">© 2026 SLFMD.AI · Made in Barcelona by Ariel</span></div>
 </footer>
+<script>
+(() => {
+  const DICT = {"nav.studio": {"en": "Studio", "fr": "Studio", "es": "Estudio"}, "nav.works": {"en": "In the works", "fr": "En chantier", "es": "En el taller"}, "nav.contact": {"en": "Contact", "fr": "Contact", "es": "Contacto"}, "f.tag": {"en": "Self-made software from Barcelona.", "fr": "Des logiciels faits main, depuis Barcelone.", "es": "Software hecho a mano, desde Barcelona."}, "f.apps": {"en": "Apps", "fr": "Apps", "es": "Apps"}, "f.help": {"en": "Help", "fr": "Aide", "es": "Ayuda"}, "f.privacy": {"en": "Privacy", "fr": "Confidentialité", "es": "Privacidad"}, "f.studio": {"en": "Studio", "fr": "Studio", "es": "Estudio"}, "f.about": {"en": "About", "fr": "À propos", "es": "Sobre el estudio"}, "f.terms": {"en": "Terms of use", "fr": "Conditions d'utilisation", "es": "Condiciones de uso"}, "f.connect": {"en": "Connect", "fr": "Suivre", "es": "Seguir"}, "f.coffee": {"en": "Buy me a coffee", "fr": "M'offrir un café", "es": "Invítame a un café"}, "f.legal": {"en": "© 2026 SLFMD.AI · Made in Barcelona by Ariel", "fr": "© 2026 SLFMD.AI · Fait à Barcelone par Ariel", "es": "© 2026 SLFMD.AI · Hecho en Barcelona por Ariel"}, "j.open": {"en": "Open in Whole in One", "fr": "Ouvrir dans Whole in One", "es": "Abrir en Whole in One"}, "j.copy": {"en": "Copy the invite link", "fr": "Copier le lien d'invitation", "es": "Copiar el enlace de invitación"}, "_title": {"en": "Privacy policy · Whole in One", "fr": "Politique de confidentialité · Whole in One", "es": "Política de privacidad · Whole in One"}};
+  const LANGS = ['en', 'fr', 'es'];
+  const html = document.documentElement;
+  const pick = () => {
+    try { const s = localStorage.getItem('slfmd-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    const n = (navigator.language || 'en').slice(0, 2);
+    return LANGS.includes(n) ? n : 'en';
+  };
+  const apply = (l) => {
+    html.lang = l;
+    document.querySelectorAll('[data-i]').forEach((el) => {
+      const e = DICT[el.dataset.i];
+      if (!e) return;
+      const v = e[l] ?? e.en;
+      if (el.dataset.attr) el.setAttribute(el.dataset.attr, v); else el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-lang]').forEach((el) => { el.hidden = el.dataset.lang !== l; });
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    if (DICT._title) document.title = DICT._title[l] ?? DICT._title.en;
+  };
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('slfmd-lang', b.dataset.l); } catch (e) {}
+    apply(b.dataset.l);
+  }));
+  apply(pick());
+})();
+</script>
 </body>
 </html>

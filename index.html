@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLFMD.AI · Self-made software</title>
+<meta name="description" content="SLFMD.AI is a one-person studio in Barcelona making careful apps and games, by hand. First up: Whole in One, all your lists in one app.">
+<meta name="theme-color" content="#f6f4fb">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SLFMD.AI">
+<meta property="og:title" content="SLFMD.AI · Self-made software">
+<meta property="og:description" content="SLFMD.AI is a one-person studio in Barcelona making careful apps and games, by hand. First up: Whole in One, all your lists in one app.">
+<meta property="og:image" content="https://slfmd.ai/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:Sora;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/sora-300.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sora-400.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/sora-500.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/sora-600.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sora-700.woff2) format('woff2')}
 /* VOICE  a one-person studio, calm and sure of its craft; the statue speaks before the words do
    IDEA   chiselled out of stone: the brand's sculptor carving himself is the home page; the app shown whole and clean
@@ -67,7 +78,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .legal{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--soft);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.links a:not(.keep){display:none}.links{gap:12px}.brand{letter-spacing:.16em}}
+@media(max-width:640px){.links a:not(.keep){display:none}.links{gap:10px}.nav .wrap{gap:10px;flex-wrap:nowrap}.brand{font-size:13px;letter-spacing:.1em;gap:8px}.brand img{height:28px}.links a{font-size:13.5px}.lang button{padding:5px 7px;min-height:30px;font-size:11.5px}}
 
 .hero{padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(32px,5vw,64px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -110,12 +121,12 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="SLFMD.AI"><img class="mark-b" src="img/mark-black.webp" alt=""><img class="mark-w" src="img/mark-white.webp" alt="">SLFMD.AI</a>
+  <a class="brand" href="./" aria-label="SLFMD.AI"><img class="mark-b" src="img/mark-black.webp" alt=""><img class="mark-w" src="img/mark-white.webp" alt="">SLFMD.AI</a>
   <nav class="links" aria-label="Main">
-    <a href="index.html" aria-current="page" data-i="nav.studio">Studio</a>
-    <a class="keep" href="wholeinone/index.html">Whole in One</a>
-    <a href="index.html#works" data-i="nav.works">In the works</a>
-    <a href="index.html#contact" data-i="nav.contact">Contact</a>
+    <a href="./" aria-current="page" data-i="nav.studio">Studio</a>
+    <a class="keep" href="wholeinone/">Whole in One</a>
+    <a href="./#works" data-i="nav.works">In the works</a>
+    <a href="contact/" data-i="nav.contact">Contact</a>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button></div>
   </nav>
 </div></header>
@@ -143,7 +154,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       <div class="appname"><img src="img/icon.webp" alt=""><div><b>Whole in One</b><span class="muted" data-i="a.sub">All your lists. One app.</span></div></div>
       <p class="lede" style="margin-top:0" data-i="a.body">Groceries, shows, restaurants, gifts, trips and more: type it once, it lands in the right list, fills in the details and tells you what is running low.</p>
       <div class="row" style="margin-top:22px"><span class="pill"><i></i>iPhone</span><span class="pill"><i style="background:#f0a500"></i><span data-i="a.android">Android, in testing</span></span><span class="pill">EN · FR · ES</span></div>
-      <div class="row"><a class="btn" href="wholeinone/index.html" data-i="a.cta">Discover Whole in One</a></div>
+      <div class="row"><a class="btn" href="wholeinone/" data-i="a.cta">Discover Whole in One</a></div>
     </div>
     <div class="pic"><div class="phone" style="--w:clamp(180px,20vw,250px)"><img src="img/today.webp" width="640" height="1387" alt="Whole in One: the Today screen"></div></div>
   </div>
@@ -182,9 +193,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
-  <div><a class="brand" href="index.html"><img class="mark-b" src="img/mark-black.webp" alt=""><img class="mark-w" src="img/mark-white.webp" alt="">SLFMD.AI</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:15px" data-i="f.tag">Self-made software from Barcelona.</p></div>
-  <div><h4 data-i="f.apps">Apps</h4><ul><li><a href="wholeinone/index.html">Whole in One</a></li><li><a href="wholeinone/support/" data-i="f.help">Help</a></li><li><a href="wholeinone/privacy/" data-i="f.privacy">Privacy</a></li></ul></div>
-  <div><h4 data-i="f.studio">Studio</h4><ul><li><a href="index.html#story" data-i="f.about">About</a></li><li><a href="index.html#works" data-i="nav.works">In the works</a></li><li><a href="terms/" data-i="f.terms">Terms of use</a></li></ul></div>
+  <div><a class="brand" href="./"><img class="mark-b" src="img/mark-black.webp" alt=""><img class="mark-w" src="img/mark-white.webp" alt="">SLFMD.AI</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:15px" data-i="f.tag">Self-made software from Barcelona.</p></div>
+  <div><h4 data-i="f.apps">Apps</h4><ul><li><a href="wholeinone/">Whole in One</a></li><li><a href="wholeinone/support/" data-i="f.help">Help</a></li><li><a href="wholeinone/privacy/" data-i="f.privacy">Privacy</a></li></ul></div>
+  <div><h4 data-i="f.studio">Studio</h4><ul><li><a href="./#story" data-i="f.about">About</a></li><li><a href="./#works" data-i="nav.works">In the works</a></li><li><a href="terms/" data-i="f.terms">Terms of use</a></li></ul></div>
   <div><h4 data-i="f.connect">Connect</h4><ul><li><a href="contact/" data-i="nav.contact">Contact</a></li><li><a href="https://www.instagram.com/slfmd.app/">Instagram</a></li><li><a href="https://ko-fi.com/slfmdai" data-i="f.coffee">Buy me a coffee</a></li></ul></div>
 </div>
 <div class="wrap legal"><span data-i="f.legal">© 2026 SLFMD.AI · Made in Barcelona by Ariel</span></div>
@@ -207,6 +218,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       const v = e[l] ?? e.en;
       if (el.dataset.attr) el.setAttribute(el.dataset.attr, v); else el.innerHTML = v;
     });
+    document.querySelectorAll('[data-lang]').forEach((el) => { el.hidden = el.dataset.lang !== l; });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     if (DICT._title) document.title = DICT._title[l] ?? DICT._title.en;
   };

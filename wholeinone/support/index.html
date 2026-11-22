@@ -1,71 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Whole in One — Support</title>
-<meta name="description" content="Help and contact for Whole in One.">
-<meta name="theme-color" content="#43547a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Whole in One</title>
+<meta name="description" content="Help for Whole in One: where your data is, restoring, posters, Netflix import, credits.">
+<meta name="theme-color" content="#f6f4fb">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SLFMD.AI">
-<meta property="og:title" content="Whole in One — Support">
-<meta property="og:description" content="Help and contact for Whole in One.">
+<meta property="og:title" content="Help · Whole in One">
+<meta property="og:description" content="Help for Whole in One: where your data is, restoring, posters, Netflix import, credits.">
 <meta property="og:image" content="https://slfmd.ai/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<style>@font-face{font-family:Sora;font-style:normal;font-weight:300;font-display:swap;src:url(../../fonts/sora-300.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/sora-400.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/sora-500.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/sora-600.woff2) format('woff2')}@font-face{font-family:Sora;font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/sora-700.woff2) format('woff2')}
+/* VOICE  a one-person studio, calm and sure of its craft; the statue speaks before the words do
+   IDEA   chiselled out of stone: the brand's sculptor carving himself is the home page; the app shown whole and clean
+   PICTURE the low-poly gold statue on bare white; real app screens in thin, true-to-life phones on one flat yellow field
+   COLOUR white ground, near-black ink, the app's yellow as one flat field, a faint lavender only in the top bar
+   TYPE   Sora throughout (the brand font): 700 for titles, 600 spaced capitals for the wordmark, 400 for text
+   LAYOUT studio home: statue hero, the name, apps, in the works, the studio, contact. App page: its own story */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#111216,#f2f1ec);--soft:light-dark(#585b66,#a8aab3);
+  --line:light-dark(#e8e7e2,#25272d);--card:light-dark(#f7f6f2,#16181c);
+  --bar:light-dark(#f6f4fb,#16141d);--bar-line:light-dark(#e7e2f4,#2a2537);--bar-ink:light-dark(#4b4560,#bdb6d3);
+  --yel:#ffd43b;--yel-ink:#1b1a12;--btn:light-dark(#111216,#f2f1ec);--btn-ink:light-dark(#ffffff,#111216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(30px,4vw,50px);max-width:20ch}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.25;font-weight:600}
+p{margin:0}
+.lede{font-size:clamp(16px,1.45vw,19px);color:var(--soft);max-width:48ch;margin-top:20px;text-wrap:pretty}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.muted{color:var(--soft)}
+/* top bar: a faint lavender */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bar) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bar-line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 16px Sora,sans-serif;letter-spacing:.24em}
+.brand img{height:34px;width:auto}
+.mark-w{display:none}
+@media (prefers-color-scheme:dark){.mark-b{display:none}.mark-w{display:block}}
+:root[data-theme=light] .mark-b{display:block}:root[data-theme=light] .mark-w{display:none}
+:root[data-theme=dark] .mark-b{display:none}:root[data-theme=dark] .mark-w{display:block}
+.links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--bar-ink);padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{color:var(--ink);border-bottom-color:var(--yel)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--bar-line);background:var(--bg)}
+.lang button{font:600 12.5px Sora,sans-serif;letter-spacing:.06em;border:0;background:transparent;color:var(--bar-ink);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Sora,sans-serif;text-decoration:none;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2fb36b}
+/* a phone: thin true-to-life bezel, the screenshot whole */
+.phone{width:var(--w,250px);flex:none;padding:calc(var(--w,250px)*.028);border-radius:calc(var(--w,250px)*.165);background:#0b0b0d;
+  box-shadow:0 0 0 1px #9a9ca3,0 0 0 2px #2a2b30,0 28px 56px -18px rgba(30,26,0,.38),0 8px 18px -8px rgba(30,26,0,.25)}
+.phone img{width:100%;height:auto;aspect-ratio:640/1387;object-fit:contain;border-radius:calc(var(--w,250px)*.138);background:#f2f3f7}
+/* footer */
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{font:600 13px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--soft);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.links a:not(.keep){display:none}.links{gap:10px}.nav .wrap{gap:10px;flex-wrap:nowrap}.brand{font-size:13px;letter-spacing:.1em;gap:8px}.brand img{height:28px}.links a{font-size:13.5px}.lang button{padding:5px 7px;min-height:30px;font-size:11.5px}}
+
+.doc{padding-top:clamp(40px,6vw,88px)}
+.doc .wrap{max-width:780px}
+.doc h1{font-size:clamp(36px,5.2vw,64px);margin-bottom:14px}
+.doc h2{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em;margin:44px 0 10px;max-width:none}
+.doc p,.doc li,.doc dd{color:var(--soft);font-size:16.5px;line-height:1.72;text-wrap:pretty}
+.doc p+p{margin-top:12px}
+.doc a{color:var(--ink);text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px}
+.doc strong{color:var(--ink);font-weight:600}
+.doc .date{font-size:14px;color:var(--soft);margin-bottom:28px}
+.doc .back{display:inline-flex;margin-bottom:28px;font-size:14px;font-weight:600;text-decoration:none;color:var(--soft)}
+.doc .back:hover{color:var(--ink)}
+.doc .short{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:14px;padding:18px 20px;margin:22px 0 8px}
+.doc .short p{color:var(--ink)}
+.doc.wide .wrap{max-width:1200px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.tiles a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);transition:border-color .15s,transform .15s}
+.tiles a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tiles h3{font-size:18px}
+.tiles p{font-size:15px;line-height:1.55}
+.tiles .addr{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin:0}
+.facts dt{font-weight:600}
+.facts dd{margin:0}
+.steps{display:grid;gap:14px;margin-top:28px}
+.steps>div{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.steps h2{margin:0 0 6px;font-size:19px}
+.invite{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.invite [hidden]{display:none}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.mark{display:block;height:84px;width:auto;margin-bottom:22px}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
-<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
-<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></symbol>
-<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
-<symbol id="i-hammer" viewBox="0 0 24 24"><path d="m14 6 4 4M11.5 8.5l-7 7a1.8 1.8 0 0 0 2.5 2.5l7-7"/><path d="m12 5 3-2 6 6-2 3-3-1-3-3Z"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
-<symbol id="i-type" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
-<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
-<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
-<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9S10.5 4 8 4.5 7.5 9 12 9Zm0 0s1.5-5 4-4.5S16.5 9 12 9Z"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
-<symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.3a2.4 2.4 0 0 1-4.2.9L14.5 15h-5l-1.4 2.1a2.4 2.4 0 0 1-4.2-.9l-.8-3.3A4 4 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-</svg>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-<a class="brand" href="/" aria-label="SLFMD.AI home"><img src="/assets/mark-96.png" alt=""><span>SLFMD.AI</span></a>
-<nav aria-label="Main"><a href="/#apps">Apps</a><a href="/wholeinone/" aria-current="page" class="hide-sm">Whole in One</a><a href="/contact/">Contact</a><a class="cta" href="https://ko-fi.com/slfmdai" rel="noopener"><svg class="icon"><use href="#i-coffee"/></svg><span class="hide-sm">Support</span></a></nav>
-</header>
-<main id="main">
-<p><a href="/wholeinone/">← Whole in One</a></p>
-<h1>Whole in One — Support</h1>
-<p>Questions, bugs or ideas: <strong><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></strong>. We answer within a few days.</p>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../" aria-label="SLFMD.AI"><img class="mark-b" src="../../img/mark-black.webp" alt=""><img class="mark-w" src="../../img/mark-white.webp" alt="">SLFMD.AI</a>
+  <nav class="links" aria-label="Main">
+    <a href="../../" data-i="nav.studio">Studio</a>
+    <a class="keep" href="../../wholeinone/" aria-current="page">Whole in One</a>
+    <a href="../../#works" data-i="nav.works">In the works</a>
+    <a href="../../contact/" data-i="nav.contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button></div>
+  </nav>
+</div></header>
+<main class="band doc"><div class="wrap"><div data-lang="en"><a class="back" href="../">← Whole in One</a>
+<h1>Help</h1>
+<p>Questions, bugs or ideas: <a href="mailto:support@slfmd.ai">support@slfmd.ai</a>. We answer within a few days.</p>
 <h2>Where is my data?</h2><p>On your phone. On iPhone, also in your own iCloud when Settings › iCloud sync is on, so it appears on your other iPhones and iPads and comes back if you reinstall. On Android, it is part of your phone's own backup to your Google account when that backup is on, and comes back when you set up a new phone. On both, you can keep a file copy with Settings › Export my data, and restore it with Settings › Restore a backup.</p>
 <h2>I erased everything by mistake</h2><p>On iPhone, Erase everything only clears this phone and switches iCloud sync off first: switch iCloud sync back on in Settings and your lists come back. On Android, restore a file copy with Settings › Restore a backup if you exported one.</p>
-<h2>A title shows the wrong poster</h2><p>Open it and tap "Not this one? Change", then pick the right one. Settings › Data sources › Look for missing covers tries again for every cover that did not come up.</p>
+<h2>A title shows the wrong poster</h2><p>Open it and tap “Not this one? Change”, then pick the right one. Settings › Data sources › Look for missing covers tries again for every cover that did not come up.</p>
 <h2>Importing Netflix history</h2><p>On netflix.com: Account › Profile › Viewing activity › Download all. Then in the app: Watch › Import Netflix history.</p>
-<h2>Credits</h2><p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch. Game data and covers from IGDB, and some game details from the Steam store. Show data from TVmaze. Book data from Open Library. Summaries from Wikipedia and Wikidata.</p>
-</main>
-<footer>
-<div class="cols">
-<div><div class="sign"><img src="/assets/mark-96.png" alt=""><strong>SLFMD.AI</strong></div><p style="margin:10px 0 0">Self-made software from Barcelona. Small, careful apps, carved one detail at a time.</p>
-<div class="social"><a href="mailto:contact@slfmd.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a><a href="https://ko-fi.com/slfmdai" rel="noopener" aria-label="Ko-fi"><svg class="icon"><use href="#i-coffee"/></svg></a></div></div>
-<div><h3>Apps</h3><ul><li><a href="/wholeinone/">Whole in One</a></li><li><a href="/wholeinone/support/">Help</a></li><li><a href="/wholeinone/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
-<div><h3>Studio</h3><ul><li><a href="/#studio">About</a></li><li><a href="/#next">In the works</a></li><li><a href="https://ko-fi.com/slfmdai" rel="noopener">Buy me a coffee</a></li></ul></div>
-<div><h3>Connect</h3><ul><li><a href="/contact/">Contact</a></li><li><a href="mailto:support@slfmd.ai">support@slfmd.ai</a></li></ul></div>
+<h2>Credits</h2><p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch. Game data and covers from IGDB, and some game details from the Steam store. Show data from TVmaze. Book data from Open Library. Summaries from Wikipedia and Wikidata.</p></div><div data-lang="fr" hidden><a class="back" href="../">← Whole in One</a>
+<h1>Aide</h1>
+<p>Questions, bugs ou idées : <a href="mailto:support@slfmd.ai">support@slfmd.ai</a>. Nous répondons sous quelques jours.</p>
+<h2>Où sont mes données ?</h2><p>Sur votre téléphone. Sur iPhone, aussi dans votre propre iCloud quand Réglages › Synchro iCloud est activé : elles apparaissent sur vos autres iPhone et iPad et reviennent si vous réinstallez. Sur Android, elles font partie de la sauvegarde de votre téléphone dans votre compte Google quand elle est activée, et reviennent quand vous configurez un nouveau téléphone. Sur les deux, vous pouvez garder une copie en fichier avec Réglages › Exporter mes données, et la restaurer avec Réglages › Restaurer une sauvegarde.</p>
+<h2>J'ai tout effacé par erreur</h2><p>Sur iPhone, Tout effacer ne vide que ce téléphone et coupe d'abord la synchro iCloud : réactivez la synchro iCloud dans Réglages et vos listes reviennent. Sur Android, restaurez une copie en fichier avec Réglages › Restaurer une sauvegarde si vous en avez exporté une.</p>
+<h2>Un titre a la mauvaise affiche</h2><p>Ouvrez-le et touchez « Pas celui-ci ? Changer », puis choisissez le bon. Réglages › Sources de données › Chercher les affiches manquantes réessaie pour chaque affiche qui n'est pas venue.</p>
+<h2>Importer l'historique Netflix</h2><p>Sur netflix.com : Compte › Profil › Activité de visionnage › Tout télécharger. Puis dans l'app : À voir › Importer l'historique Netflix.</p>
+<h2>Crédits</h2><p>Ce produit utilise l'API TMDB sans être approuvé ni certifié par TMDB. Disponibilité en streaming par JustWatch. Données et jaquettes de jeux d'IGDB, et certains détails de jeux du Steam store. Données de séries de TVmaze. Données de livres d'Open Library. Résumés de Wikipédia et Wikidata.</p></div><div data-lang="es" hidden><a class="back" href="../">← Whole in One</a>
+<h1>Ayuda</h1>
+<p>Preguntas, fallos o ideas: <a href="mailto:support@slfmd.ai">support@slfmd.ai</a>. Respondemos en pocos días.</p>
+<h2>¿Dónde están mis datos?</h2><p>En tu móvil. En iPhone, también en tu propio iCloud cuando Ajustes › Sincronización con iCloud está activada: aparecen en tus otros iPhone y iPad y vuelven si reinstalas. En Android, forman parte de la copia de seguridad del móvil en tu cuenta de Google cuando está activada, y vuelven al configurar un móvil nuevo. En ambos, puedes guardar una copia en archivo con Ajustes › Exportar mis datos, y restaurarla con Ajustes › Restaurar una copia.</p>
+<h2>Lo he borrado todo por error</h2><p>En iPhone, Borrarlo todo solo vacía este móvil y antes apaga la sincronización con iCloud: vuelve a activarla en Ajustes y tus listas regresan. En Android, restaura una copia en archivo con Ajustes › Restaurar una copia si exportaste una.</p>
+<h2>Un título tiene el póster equivocado</h2><p>Ábrelo y toca «¿No es este? Cambiar», y elige el correcto. Ajustes › Fuentes de datos › Buscar pósteres que faltan lo intenta de nuevo con cada póster que no apareció.</p>
+<h2>Importar el historial de Netflix</h2><p>En netflix.com: Cuenta › Perfil › Actividad de visionado › Descargar todo. Luego en la app: Ver › Importar historial de Netflix.</p>
+<h2>Créditos</h2><p>Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB. Disponibilidad en streaming por JustWatch. Datos y portadas de juegos de IGDB, y algunos detalles de juegos de la tienda Steam. Datos de series de TVmaze. Datos de libros de Open Library. Resúmenes de Wikipedia y Wikidata.</p></div></div></main>
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="../../"><img class="mark-b" src="../../img/mark-black.webp" alt=""><img class="mark-w" src="../../img/mark-white.webp" alt="">SLFMD.AI</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:15px" data-i="f.tag">Self-made software from Barcelona.</p></div>
+  <div><h4 data-i="f.apps">Apps</h4><ul><li><a href="../../wholeinone/">Whole in One</a></li><li><a href="../../wholeinone/support/" data-i="f.help">Help</a></li><li><a href="../../wholeinone/privacy/" data-i="f.privacy">Privacy</a></li></ul></div>
+  <div><h4 data-i="f.studio">Studio</h4><ul><li><a href="../../#story" data-i="f.about">About</a></li><li><a href="../../#works" data-i="nav.works">In the works</a></li><li><a href="../../terms/" data-i="f.terms">Terms of use</a></li></ul></div>
+  <div><h4 data-i="f.connect">Connect</h4><ul><li><a href="../../contact/" data-i="nav.contact">Contact</a></li><li><a href="https://www.instagram.com/slfmd.app/">Instagram</a></li><li><a href="https://ko-fi.com/slfmdai" data-i="f.coffee">Buy me a coffee</a></li></ul></div>
 </div>
-<div class="sign">© 2026 SLFMD.AI · Made in Barcelona by Ariel</div>
+<div class="wrap legal"><span data-i="f.legal">© 2026 SLFMD.AI · Made in Barcelona by Ariel</span></div>
 </footer>
+<script>
+(() => {
+  const DICT = {"nav.studio": {"en": "Studio", "fr": "Studio", "es": "Estudio"}, "nav.works": {"en": "In the works", "fr": "En chantier", "es": "En el taller"}, "nav.contact": {"en": "Contact", "fr": "Contact", "es": "Contacto"}, "f.tag": {"en": "Self-made software from Barcelona.", "fr": "Des logiciels faits main, depuis Barcelone.", "es": "Software hecho a mano, desde Barcelona."}, "f.apps": {"en": "Apps", "fr": "Apps", "es": "Apps"}, "f.help": {"en": "Help", "fr": "Aide", "es": "Ayuda"}, "f.privacy": {"en": "Privacy", "fr": "Confidentialité", "es": "Privacidad"}, "f.studio": {"en": "Studio", "fr": "Studio", "es": "Estudio"}, "f.about": {"en": "About", "fr": "À propos", "es": "Sobre el estudio"}, "f.terms": {"en": "Terms of use", "fr": "Conditions d'utilisation", "es": "Condiciones de uso"}, "f.connect": {"en": "Connect", "fr": "Suivre", "es": "Seguir"}, "f.coffee": {"en": "Buy me a coffee", "fr": "M'offrir un café", "es": "Invítame a un café"}, "f.legal": {"en": "© 2026 SLFMD.AI · Made in Barcelona by Ariel", "fr": "© 2026 SLFMD.AI · Fait à Barcelone par Ariel", "es": "© 2026 SLFMD.AI · Hecho en Barcelona por Ariel"}, "j.open": {"en": "Open in Whole in One", "fr": "Ouvrir dans Whole in One", "es": "Abrir en Whole in One"}, "j.copy": {"en": "Copy the invite link", "fr": "Copier le lien d'invitation", "es": "Copiar el enlace de invitación"}, "_title": {"en": "Help · Whole in One", "fr": "Aide · Whole in One", "es": "Ayuda · Whole in One"}};
+  const LANGS = ['en', 'fr', 'es'];
+  const html = document.documentElement;
+  const pick = () => {
+    try { const s = localStorage.getItem('slfmd-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    const n = (navigator.language || 'en').slice(0, 2);
+    return LANGS.includes(n) ? n : 'en';
+  };
+  const apply = (l) => {
+    html.lang = l;
+    document.querySelectorAll('[data-i]').forEach((el) => {
+      const e = DICT[el.dataset.i];
+      if (!e) return;
+      const v = e[l] ?? e.en;
+      if (el.dataset.attr) el.setAttribute(el.dataset.attr, v); else el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-lang]').forEach((el) => { el.hidden = el.dataset.lang !== l; });
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    if (DICT._title) document.title = DICT._title[l] ?? DICT._title.en;
+  };
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('slfmd-lang', b.dataset.l); } catch (e) {}
+    apply(b.dataset.l);
+  }));
+  apply(pick());
+})();
+</script>
 </body>
 </html>
