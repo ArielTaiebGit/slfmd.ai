@@ -145,7 +145,30 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </div></div><div class="invite"><a class="btn" id="open" href="wholeinone://j" hidden data-i="j.open">Open in Whole in One</a><button class="btn ghost" id="copy" type="button" hidden data-i="j.copy">Copy the invite link</button><span id="done" role="status" class="muted" style="align-self:center"></span></div>
 <script>
 (function () {
-  var t = new URLSearchParams(location.search).get('t');
+  var q = new URLSearchParams(location.search);
+  var w = q.get('w');
+  if (w) {
+    // a taste web shared from the app: say so, and open it in the app
+    var name = decodeURIComponent(w.slice(0, w.lastIndexOf('.'))) || '';
+    var H = { en: name + ' shared their taste web', fr: name + ' vous partage sa toile de goûts', es: name + ' te comparte su red de gustos' };
+    var P = { en: 'Open it in Whole in One to cross it with yours: see the genres you both love and what to watch together tonight.', fr: "Ouvrez-la dans Whole in One pour la croiser avec la vôtre : les genres que vous aimez tous les deux et quoi regarder ensemble ce soir.", es: 'Ábrela en Whole in One para cruzarla con la tuya: los géneros que os encantan a los dos y qué ver juntos esta noche.' };
+    var S = { en: 'With the app installed, open this link again on your phone.', fr: "Une fois l'app installée, rouvrez ce lien sur votre téléphone.", es: 'Con la app instalada, vuelve a abrir este enlace en tu móvil.' };
+    // every language block of the page says it
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      var l = b.getAttribute('data-lang');
+      var h1 = b.querySelector('h1'), p1 = b.querySelector('h1 + p'), st = b.querySelectorAll('.steps h2 + p');
+      if (h1 && H[l]) h1.textContent = H[l];
+      if (p1 && P[l]) p1.textContent = P[l];
+      if (st[1] && S[l]) st[1].textContent = S[l];
+      var h2 = b.querySelectorAll('.steps h2');
+      if (h2[1]) h2[1].textContent = { en: '2. Open the link', fr: '2. Ouvrez le lien', es: '2. Abre el enlace' }[l] || h2[1].textContent;
+    });
+    var o = document.getElementById('open');
+    o.href = 'wholeinone://j?w=' + encodeURIComponent(w);
+    o.hidden = false;
+    return;
+  }
+  var t = q.get('t');
   if (!t) return;
   var link = location.origin + '/j/?t=' + encodeURIComponent(t);
   var open = document.getElementById('open');
