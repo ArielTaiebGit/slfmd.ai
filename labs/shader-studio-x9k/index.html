@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>SLFMD // Procedural Shader Studio</title>
+  <style>
+    :root {
+      --panel-bg: rgba(12, 14, 22, 0.78);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #7c6aef;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #08090f;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Optional Preview Overlay to test UI legibility */
+    #preview-ui {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+    #preview-ui.hidden { opacity: 0; }
+    .glass-card {
+      width: min(440px, 88vw);
+      padding: 32px;
+      border-radius: 24px;
+      background: rgba(18, 20, 32, 0.45);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .glass-card .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 8px;
+    }
+    .glass-card h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .glass-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Control Studio Drawer */
+    #studio-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: 320px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #studio-panel.collapsed {
+      transform: translateX(calc(100% + 24px));
+    }
+    /* Floating "Controls" pill: only shown while the panel is hidden */
+    #toggle-btn {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 11;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    body.panel-hidden #toggle-btn { opacity: 1; pointer-events: auto; }
+
+    .panel-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-header h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex: 1;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(124, 106, 239, 0.25);
+      color: #c4b5fd;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .hide-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-scroll::-webkit-scrollbar { width: 5px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+
+    .group-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Shape Segmented Buttons */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .shape-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .shape-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .shape-btn.active {
+      background: var(--accent);
+      border-color: #a78bfa;
+      font-weight: 600;
+    }
+
+    /* Presets */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .preset-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Sliders */
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .control:last-child { margin-bottom: 0; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .control label span {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    /* Color Pickers */
+    .colors-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      width: 100%;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: none;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+    }
+    input[type="color"]::-moz-color-swatch {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+    }
+
+    /* Footer Actions */
+    .panel-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .action-btn {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn.primary {
+      background: var(--accent);
+      border-color: transparent;
+    }
+    .action-btn:hover { filter: brightness(1.12); }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    #gl-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Phones: the panel becomes a bottom sheet */
+    @media (max-width: 640px) {
+      #studio-panel {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        height: 52vh;
+      }
+      #studio-panel.collapsed {
+        transform: translateY(calc(100% + 24px));
+      }
+      #toggle-btn {
+        top: auto;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+      #preview-ui { align-items: flex-start; padding-top: 10vh; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+  <div id="gl-error">WebGL is not available in this browser, so the studio cannot draw.</div>
+
+  <!-- Sample Glass UI Card to test readability over your shader -->
+  <div id="preview-ui">
+    <div class="glass-card">
+      <div class="eyebrow">SLFMD.AI // UI Contrast Test</div>
+      <h1>Ambient Surface</h1>
+      <p>Use the studio controls to blend geometric tiles, liquid blobs, concentric ripples, and glitters for your app background.</p>
+    </div>
+  </div>
+
+  <button id="toggle-btn" onclick="togglePanel()">Controls</button>
+
+  <aside id="studio-panel">
+    <div class="panel-header">
+      <h2>SLFMD Shader Lab</h2>
+      <span class="badge" id="fps-badge">60 FPS</span>
+      <button class="hide-btn" onclick="togglePanel()" title="Hide controls (H)">Hide</button>
+    </div>
+
+    <div class="panel-scroll">
+      <!-- Presets -->
+      <div>
+        <div class="group-title">Quick Looks</div>
+        <div class="preset-grid">
+          <button class="preset-btn" onclick="loadPreset('mosaic')">1. Studio Mosaic</button>
+          <button class="preset-btn" onclick="loadPreset('prisms')">2. Triangle Prisms</button>
+          <button class="preset-btn" onclick="loadPreset('ripples')">3. Sonar Ripples</button>
+          <button class="preset-btn" onclick="loadPreset('halftone')">4. Dot Matrix</button>
+          <button class="preset-btn" onclick="loadPreset('nebula')">5. Glitter Nebula</button>
+          <button class="preset-btn" onclick="loadPreset('lava')">6. Liquid Blobs</button>
+        </div>
+      </div>
+
+      <!-- Geometry Tiling Mode -->
+      <div>
+        <div class="group-title">Cell Geometry</div>
+        <div class="shape-grid">
+          <button class="shape-btn active" data-shape="0" onclick="setShape(0)">Square</button>
+          <button class="shape-btn" data-shape="1" onclick="setShape(1)">Triangle</button>
+          <button class="shape-btn" data-shape="2" onclick="setShape(2)">Round</button>
+          <button class="shape-btn" data-shape="3" onclick="setShape(3)">Hexagon</button>
+        </div>
+      </div>
+
+      <!-- Geometry & Pattern Parameters -->
+      <div>
+        <div class="group-title">Geometry & Structure</div>
+        <div class="control">
+          <label>Grid Scale <span id="lbl-scale">16</span></label>
+          <input type="range" id="scale" min="3" max="55" step="1" value="16" />
+        </div>
+        <div class="control">
+          <label>Shape Visibility <span id="lbl-shapeMix">0.42</span></label>
+          <input type="range" id="shapeMix" min="0" max="1" step="0.02" value="0.42" />
+        </div>
+        <div class="control">
+          <label>Shape Edge / Gap <span id="lbl-gap">0.12</span></label>
+          <input type="range" id="gap" min="0.0" max="0.6" step="0.02" value="0.12" />
+        </div>
+      </div>
+
+      <!-- Motion, Blobs & Ripples -->
+      <div>
+        <div class="group-title">Blobs, Ripples & Warp</div>
+        <div class="control">
+          <label>Blob Morph & Glow <span id="lbl-blobs">0.85</span></label>
+          <input type="range" id="blobs" min="0" max="1.5" step="0.05" value="0.85" />
+        </div>
+        <div class="control">
+          <label>Ripple Waves <span id="lbl-ripples">0.00</span></label>
+          <input type="range" id="ripples" min="0" max="1.0" step="0.02" value="0.00" />
+        </div>
+        <div class="control">
+          <label>Ripple Frequency <span id="lbl-rippleFreq">14</span></label>
+          <input type="range" id="rippleFreq" min="4" max="40" step="1" value="14" />
+        </div>
+        <div class="control">
+          <label>Liquid Warp <span id="lbl-warp">0.30</span></label>
+          <input type="range" id="warp" min="0" max="1.5" step="0.05" value="0.30" />
+        </div>
+        <div class="control">
+          <label>Flow Speed <span id="lbl-speed">0.50</span></label>
+          <input type="range" id="speed" min="0" max="2.0" step="0.05" value="0.50" />
+        </div>
+      </div>
+
+      <!-- Glitters & Sparkles -->
+      <div>
+        <div class="group-title">Glitters & Dust</div>
+        <div class="control">
+          <label>Glitter Amount <span id="lbl-glitter">0.60</span></label>
+          <input type="range" id="glitter" min="0" max="1.5" step="0.05" value="0.60" />
+        </div>
+        <div class="control">
+          <label>Glitter Size <span id="lbl-glitterSize">0.035</span></label>
+          <input type="range" id="glitterSize" min="0.01" max="0.09" step="0.005" value="0.035" />
+        </div>
+        <div class="control">
+          <label>Sparkle Twinkle <span id="lbl-twinkle">1.0</span></label>
+          <input type="range" id="twinkle" min="0" max="3.0" step="0.1" value="1.0" />
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div>
+        <div class="group-title">Palette</div>
+        <div class="colors-row">
+          <div class="color-item">
+            <input type="color" id="colBase" value="#1a1d36" />
+            <span>Base</span>
+          </div>
+          <div class="color-item">
+            <input type="color" id="colA" value="#7c3aed" />
+            <span>Blob 1</span>
+          </div>
+          <div class="color-item">
+            <input type="color" id="colB" value="#2563eb" />
+            <span>Blob 2</span>
+          </div>
+          <div class="color-item">
+            <input type="color" id="colAccent" value="#f472b6" />
+            <span>Glow</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance & UI Test -->
+      <div>
+        <div class="group-title">App Performance & Preview</div>
+        <div class="control">
+          <label>Render Resolution <span id="lbl-dpr">1.00x</span></label>
+          <input type="range" id="dpr" min="0.25" max="2.0" step="0.25" value="1.0" />
+        </div>
+        <div class="toggle-row">
+          <span>Show Sample Glass Card</span>
+          <input type="checkbox" id="showCard" checked onchange="toggleCard()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button class="action-btn" onclick="randomize()">Randomize</button>
+      <button class="action-btn primary" id="copy-btn" onclick="copyConfig()">Copy Config</button>
+    </div>
+  </aside>
+
+  <script>
+    const canvas = document.getElementById('gl-canvas');
+    const gl = canvas.getContext('webgl');
+
+    const state = {
+      shape: 0, // 0=square, 1=triangle, 2=round, 3=hex
+      scale: 16.0,
+      shapeMix: 0.42,
+      gap: 0.12,
+      blobs: 0.85,
+      ripples: 0.0,
+      rippleFreq: 14.0,
+      warp: 0.30,
+      speed: 0.50,
+      glitter: 0.60,
+      glitterSize: 0.035,
+      twinkle: 1.0,
+      dpr: 1.0,
+      colBase: '#1a1d36',
+      colA: '#7c3aed',
+      colB: '#2563eb',
+      colAccent: '#f472b6'
+    };
+
+    const PRESETS = {
+      mosaic: {
+        shape: 0, scale: 16, shapeMix: 0.42, gap: 0.08, blobs: 0.85,
+        ripples: 0.0, rippleFreq: 14, warp: 0.25, speed: 0.45,
+        glitter: 0.65, glitterSize: 0.035, twinkle: 1.0,
+        colBase: '#1a1d36', colA: '#7c3aed', colB: '#2563eb', colAccent: '#f472b6'
+      },
+      prisms: {
+        shape: 1, scale: 12, shapeMix: 0.65, gap: 0.06, blobs: 0.95,
+        ripples: 0.10, rippleFreq: 10, warp: 0.15, speed: 0.40,
+        glitter: 0.40, glitterSize: 0.025, twinkle: 1.4,
+        colBase: '#141824', colA: '#f97316', colB: '#0d9488', colAccent: '#fde047'
+      },
+      ripples: {
+        shape: 2, scale: 24, shapeMix: 0.20, gap: 0.15, blobs: 0.70,
+        ripples: 0.75, rippleFreq: 18, warp: 0.20, speed: 0.65,
+        glitter: 0.30, glitterSize: 0.03, twinkle: 0.8,
+        colBase: '#091526', colA: '#0284c7', colB: '#06b6d4', colAccent: '#67e8f9'
+      },
+      halftone: {
+        shape: 2, scale: 26, shapeMix: 0.85, gap: 0.28, blobs: 0.90,
+        ripples: 0.15, rippleFreq: 12, warp: 0.35, speed: 0.50,
+        glitter: 0.0, glitterSize: 0.03, twinkle: 1.0,
+        colBase: '#111116', colA: '#ec4899', colB: '#8b5cf6', colAccent: '#f59e0b'
+      },
+      nebula: {
+        shape: 3, scale: 22, shapeMix: 0.28, gap: 0.05, blobs: 1.1,
+        ripples: 0.0, rippleFreq: 14, warp: 0.75, speed: 0.35,
+        glitter: 1.35, glitterSize: 0.045, twinkle: 2.2,
+        colBase: '#0b091a', colA: '#6d28d9', colB: '#db2777', colAccent: '#38bdf8'
+      },
+      lava: {
+        shape: 0, scale: 40, shapeMix: 0.05, gap: 0.0, blobs: 1.3,
+        ripples: 0.20, rippleFreq: 8, warp: 1.25, speed: 0.60,
+        glitter: 0.25, glitterSize: 0.05, twinkle: 0.6,
+        colBase: '#1f1018', colA: '#e11d48', colB: '#ea580c', colAccent: '#fbbf24'
+      }
+    };
+
+    const vsSource = `
+      attribute vec2 a_pos;
+      void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+    `;
+
+    const fsSource = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+
+      uniform int u_shape;
+      uniform float u_scale;
+      uniform float u_shapeMix;
+      uniform float u_gap;
+      uniform float u_blobs;
+      uniform float u_ripples;
+      uniform float u_rippleFreq;
+      uniform float u_warp;
+      uniform float u_glitter;
+      uniform float u_glitterSize;
+      uniform float u_twinkle;
+
+      uniform vec3 u_colBase;
+      uniform vec3 u_colA;
+      uniform vec3 u_colB;
+      uniform vec3 u_colAccent;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      vec2 hash2(vec2 p) {
+        return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.877, 0.479, -0.479, 0.877);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.0 + vec2(37.0);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      // Hexagon grid helper (returns xy = local coords, zw = cell id)
+      vec4 hexGrid(vec2 p) {
+        vec2 r = vec2(1.0, 1.73205);
+        vec2 h = r * 0.5;
+        vec2 a = mod(p, r) - h;
+        vec2 b = mod(p - h, r) - h;
+        vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+        vec2 id = p - gv;
+        return vec4(gv, id);
+      }
+
+      // Glitters / Sparkles layer
+      float glitterLayer(vec2 uv, float scale, float speedMul) {
+        vec2 grid = uv * scale;
+        grid.y -= u_time * 0.08 * speedMul;
+        vec2 id = floor(grid);
+        vec2 gv = fract(grid) - 0.5;
+        vec2 rnd = hash2(id);
+
+        vec2 pos = (rnd - 0.5) * 0.65;
+        float d = length(gv - pos);
+
+        // 4-point star glint + soft core
+        vec2 delta = abs(gv - pos);
+        float star = smoothstep(u_glitterSize * 1.4, 0.0, delta.x) * smoothstep(u_glitterSize * 0.25, 0.0, delta.y)
+                   + smoothstep(u_glitterSize * 1.4, 0.0, delta.y) * smoothstep(u_glitterSize * 0.25, 0.0, delta.x);
+        float core = smoothstep(u_glitterSize, u_glitterSize * 0.1, d);
+
+        float blink = pow(0.5 + 0.5 * sin(u_time * 3.0 * u_twinkle + rnd.y * 6.2831), 2.0);
+        return (core + star * 0.6) * blink * step(0.62, rnd.x);
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_res.xy;
+        float aspect = u_res.x / u_res.y;
+        vec2 p = vec2(uv.x * aspect, uv.y);
+
+        // Domain Warp (Liquid distortion)
+        vec2 warp = vec2(
+          fbm(p * 1.6 + u_time * 0.06),
+          fbm(p * 1.6 - u_time * 0.05 + 4.1)
+        ) - 0.5;
+        vec2 wp = p + warp * u_warp;
+
+        // Geometric Cell Computation
+        vec2 cellId = floor(wp * u_scale);
+        vec2 local = fract(wp * u_scale) - 0.5;
+        float edgeMask = 1.0;
+
+        if (u_shape == 0) {
+          // SQUARE TILES
+          float d = max(abs(local.x), abs(local.y));
+          edgeMask = smoothstep(0.5, 0.5 - max(0.01, u_gap * 0.6), d);
+        } else if (u_shape == 1) {
+          // TRIANGLE PRISMS (split square cell diagonally)
+          bool upper = (local.x + local.y) > 0.0;
+          cellId += upper ? vec2(0.25, 0.25) : vec2(-0.25, -0.25);
+          float diagDist = abs(local.x + local.y) * 0.7071;
+          float boxDist = max(abs(local.x), abs(local.y));
+          edgeMask = smoothstep(0.0, max(0.01, u_gap * 0.4), diagDist)
+                   * smoothstep(0.5, 0.5 - max(0.01, u_gap * 0.5), boxDist);
+        } else if (u_shape == 2) {
+          // ROUND / CIRCLES
+          float d = length(local);
+          edgeMask = smoothstep(0.5, 0.5 - max(0.02, u_gap * 0.6), d);
+        } else if (u_shape == 3) {
+          // HEXAGONS
+          vec4 hx = hexGrid(wp * u_scale);
+          cellId = hx.zw;
+          vec2 hLocal = abs(hx.xy);
+          float hexDist = max(dot(hLocal, normalize(vec2(1.0, 1.73205))), hLocal.x);
+          edgeMask = smoothstep(0.5, 0.5 - max(0.01, u_gap * 0.5), hexDist);
+        }
+
+        // Sample noise per geometric cell vs smooth organic noise
+        float cellNoise = fbm((cellId / u_scale) * 2.4 + u_time * 0.04);
+        float smoothNoise = fbm(wp * 2.2 + vec2(u_time * 0.05, -u_time * 0.04));
+        float field = mix(smoothNoise, cellNoise * edgeMask, u_shapeMix);
+
+        // Concentric Ripples (centered + subtle mouse/secondary source)
+        float distCenter = length(wp - vec2(aspect * 0.5, 0.5));
+        float distMouse = length(wp - vec2(u_mouse.x * aspect, u_mouse.y));
+        float wave1 = sin(distCenter * u_rippleFreq - u_time * 2.2);
+        float wave2 = sin(distMouse * (u_rippleFreq * 1.2) - u_time * 2.8);
+        float rippleVal = ((wave1 * 0.7 + wave2 * 0.3) * 0.5 + 0.5);
+        field = mix(field, rippleVal, u_ripples * 0.55);
+
+        // Moving Organic Blobs
+        vec2 b1Pos = vec2(0.28 + sin(u_time * 0.25) * 0.14, 0.40 + cos(u_time * 0.2) * 0.12);
+        vec2 b2Pos = vec2(0.75 + cos(u_time * 0.22) * 0.14, 0.62 + sin(u_time * 0.18) * 0.12);
+        float blob1 = smoothstep(0.85, 0.05, length(uv - b1Pos));
+        float blob2 = smoothstep(0.85, 0.05, length(uv - b2Pos));
+
+        vec3 color = u_colBase;
+        color = mix(color, u_colA, blob1 * 0.85 * u_blobs);
+        color = mix(color, u_colB, blob2 * 0.85 * u_blobs);
+
+        // Apply geometric & ripple relief
+        color += (field - 0.42) * 0.38;
+
+        // Lower-center radiant bloom
+        float glow = smoothstep(0.65, 0.0, length((uv - vec2(0.48, 0.22)) * vec2(1.0, 1.35)));
+        color += u_colAccent * glow * 0.32 * u_blobs;
+
+        // Glitters & Dust
+        float g1 = glitterLayer(p, 11.0, 0.7);
+        float g2 = glitterLayer(p + 3.7, 21.0, 1.2);
+        color += mix(vec3(1.0), u_colAccent, 0.35) * (g1 * 0.7 + g2 * 0.5) * u_glitter;
+
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    if (!gl) {
+      document.getElementById('gl-error').style.display = 'flex';
+      throw new Error('WebGL unavailable');
+    }
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(s));
+      }
+      return s;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(prog));
+    }
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const uniformNames = ['res', 'time', 'mouse', 'shape', 'scale', 'shapeMix', 'gap', 'blobs', 'ripples',
+      'rippleFreq', 'warp', 'glitter', 'glitterSize', 'twinkle', 'colBase', 'colA', 'colB', 'colAccent'];
+    const u = {};
+    uniformNames.forEach(n => { u[n] = gl.getUniformLocation(prog, 'u_' + n); });
+
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+    }
+
+    function resize() {
+      canvas.width = Math.max(1, Math.round(window.innerWidth * state.dpr));
+      canvas.height = Math.max(1, Math.round(window.innerHeight * state.dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let mouse = [0.5, 0.5];
+    window.addEventListener('pointermove', e => {
+      mouse = [e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight];
+    }, { passive: true });
+
+    // Bind inputs
+    const numericIds = ['scale', 'shapeMix', 'gap', 'blobs', 'ripples', 'rippleFreq', 'warp', 'speed', 'glitter', 'glitterSize', 'twinkle', 'dpr'];
+    // Decimal places shown in each label (follows the slider's step)
+    const decimals = { scale: 0, rippleFreq: 0, glitterSize: 3, twinkle: 1 };
+    numericIds.forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[id] = parseFloat(e.target.value);
+        syncUI();
+        if (id === 'dpr') resize();
+      });
+    });
+
+    ['colBase', 'colA', 'colB', 'colAccent'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[id] = e.target.value;
+      });
+    });
+
+    function setShape(idx) {
+      state.shape = idx;
+      document.querySelectorAll('.shape-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.shape) === idx);
+      });
+    }
+
+    function loadPreset(name) {
+      Object.assign(state, PRESETS[name]);
+      syncUI();
+      resize();
+    }
+
+    function randomize() {
+      const randHex = () => '#' + Math.floor(Math.random() * 16777216).toString(16).padStart(6, '0');
+      state.shape = Math.floor(Math.random() * 4);
+      state.scale = Math.floor(6 + Math.random() * 32);
+      state.shapeMix = +(Math.random() * 0.9).toFixed(2);
+      state.gap = +(Math.random() * 0.35).toFixed(2);
+      state.blobs = +(0.5 + Math.random() * 0.8).toFixed(2);
+      state.ripples = Math.random() > 0.5 ? +(Math.random() * 0.8).toFixed(2) : 0;
+      state.rippleFreq = Math.floor(8 + Math.random() * 24);
+      state.warp = +(Math.random() * 1.1).toFixed(2);
+      state.glitter = +(Math.random() * 1.2).toFixed(2);
+      state.colBase = '#121526';
+      state.colA = randHex();
+      state.colB = randHex();
+      state.colAccent = randHex();
+      syncUI();
+    }
+
+    function syncUI() {
+      setShape(state.shape);
+      numericIds.forEach(id => {
+        document.getElementById(id).value = state[id];
+        const lbl = document.getElementById('lbl-' + id);
+        if (!lbl) return;
+        const d = id in decimals ? decimals[id] : 2;
+        lbl.textContent = Number(state[id]).toFixed(d) + (id === 'dpr' ? 'x' : '');
+      });
+      ['colBase', 'colA', 'colB', 'colAccent'].forEach(id => {
+        document.getElementById(id).value = state[id];
+      });
+    }
+
+    function togglePanel() {
+      const p = document.getElementById('studio-panel');
+      p.classList.toggle('collapsed');
+      document.body.classList.toggle('panel-hidden', p.classList.contains('collapsed'));
+    }
+    window.addEventListener('keydown', e => {
+      if ((e.key === 'h' || e.key === 'H') && !e.metaKey && !e.ctrlKey && e.target.tagName !== 'INPUT') togglePanel();
+    });
+
+    function toggleCard() {
+      document.getElementById('preview-ui').classList.toggle('hidden', !document.getElementById('showCard').checked);
+    }
+
+    async function copyConfig() {
+      const btn = document.getElementById('copy-btn');
+      const json = JSON.stringify(state, null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        btn.textContent = 'Copied!';
+      } catch (err) {
+        // Clipboard can be blocked (http, iframe): fall back to a prompt the user can copy from
+        window.prompt('Copy the config:', json);
+      }
+      setTimeout(() => btn.textContent = 'Copy Config', 1400);
+    }
+
+    // Animation & FPS monitor
+    let simTime = 0;
+    let lastNow = performance.now();
+    let frames = 0;
+    let lastFpsTime = lastNow;
+
+    function render(now) {
+      // Clamp so a background tab doesn't jump the animation forward on return
+      const dt = Math.min(0.1, Math.max(0, (now - lastNow) * 0.001));
+      lastNow = now;
+      simTime += dt * state.speed * 2.0;
+
+      frames++;
+      if (now - lastFpsTime >= 500) {
+        const fps = Math.round((frames * 1000) / (now - lastFpsTime));
+        document.getElementById('fps-badge').textContent = fps + ' FPS';
+        frames = 0;
+        lastFpsTime = now;
+      }
+
+      gl.uniform2f(u.res, canvas.width, canvas.height);
+      gl.uniform1f(u.time, simTime);
+      gl.uniform2f(u.mouse, mouse[0], mouse[1]);
+
+      gl.uniform1i(u.shape, state.shape);
+      gl.uniform1f(u.scale, state.scale);
+      gl.uniform1f(u.shapeMix, state.shapeMix);
+      gl.uniform1f(u.gap, state.gap);
+      gl.uniform1f(u.blobs, state.blobs);
+      gl.uniform1f(u.ripples, state.ripples);
+      gl.uniform1f(u.rippleFreq, state.rippleFreq);
+      gl.uniform1f(u.warp, state.warp);
+      gl.uniform1f(u.glitter, state.glitter);
+      gl.uniform1f(u.glitterSize, state.glitterSize);
+      gl.uniform1f(u.twinkle, state.twinkle);
+
+      gl.uniform3fv(u.colBase, hexToRgb(state.colBase));
+      gl.uniform3fv(u.colA, hexToRgb(state.colA));
+      gl.uniform3fv(u.colB, hexToRgb(state.colB));
+      gl.uniform3fv(u.colAccent, hexToRgb(state.colAccent));
+
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(render);
+    }
+
+    syncUI();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
