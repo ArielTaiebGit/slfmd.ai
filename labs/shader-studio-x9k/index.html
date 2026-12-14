@@ -393,6 +393,8 @@
           <button class="preset-btn" onclick="loadPreset('halftone')">4. Dot Matrix</button>
           <button class="preset-btn" onclick="loadPreset('nebula')">5. Glitter Nebula</button>
           <button class="preset-btn" onclick="loadPreset('lava')">6. Liquid Blobs</button>
+          <button class="preset-btn" onclick="loadPreset('moshDusk')">7. Datamosh Dusk</button>
+          <button class="preset-btn" onclick="loadPreset('moshViolet')">8. Datamosh Violet</button>
         </div>
       </div>
 
@@ -447,6 +449,43 @@
           <label>Flow Speed <span id="lbl-speed">0.50</span></label>
           <input type="range" id="speed" min="0" max="2.0" step="0.05" value="0.50" />
         </div>
+        <div class="control">
+          <label>Bottom Vignette <span id="lbl-vignette">0.00</span></label>
+          <input type="range" id="vignette" min="0" max="1.0" step="0.05" value="0" />
+        </div>
+      </div>
+
+      <!-- Irregular glitch blocks + faceted texture -->
+      <div>
+        <div class="group-title">Glitch Blocks & Shards</div>
+        <div class="control">
+          <label>Block Amount <span id="lbl-glitch">0.00</span></label>
+          <input type="range" id="glitch" min="0" max="1" step="0.02" value="0" />
+        </div>
+        <div class="control">
+          <label>Block Displacement <span id="lbl-glitchDisp">0.80</span></label>
+          <input type="range" id="glitchDisp" min="0" max="2" step="0.05" value="0.8" />
+        </div>
+        <div class="control">
+          <label>Block Scale <span id="lbl-glitchSize">7.0</span></label>
+          <input type="range" id="glitchSize" min="2" max="20" step="0.5" value="7" />
+        </div>
+        <div class="control">
+          <label>Block Stretch <span id="lbl-glitchStretch">2.0</span></label>
+          <input type="range" id="glitchStretch" min="1" max="5" step="0.1" value="2" />
+        </div>
+        <div class="control">
+          <label>Reshuffle Rate <span id="lbl-glitchRate">0.6</span></label>
+          <input type="range" id="glitchRate" min="0" max="4" step="0.1" value="0.6" />
+        </div>
+        <div class="control">
+          <label>Shard Texture <span id="lbl-shards">0.00</span></label>
+          <input type="range" id="shards" min="0" max="1.5" step="0.05" value="0" />
+        </div>
+        <div class="control">
+          <label>Shard Scale <span id="lbl-shardScale">5.0</span></label>
+          <input type="range" id="shardScale" min="1" max="14" step="0.5" value="5" />
+        </div>
       </div>
 
       <!-- Glitters & Sparkles -->
@@ -463,6 +502,10 @@
         <div class="control">
           <label>Sparkle Twinkle <span id="lbl-twinkle">1.0</span></label>
           <input type="range" id="twinkle" min="0" max="3.0" step="0.1" value="1.0" />
+        </div>
+        <div class="control">
+          <label>Star Glint (0 = soft dust) <span id="lbl-glint">1.00</span></label>
+          <input type="range" id="glint" min="0" max="1" step="0.05" value="1" />
         </div>
       </div>
 
@@ -527,6 +570,15 @@
       glitterSize: 0.035,
       twinkle: 1.0,
       dpr: 1.0,
+      glint: 1.0,
+      vignette: 0.0,
+      glitch: 0.0,
+      glitchDisp: 0.8,
+      glitchSize: 7.0,
+      glitchStretch: 2.0,
+      glitchRate: 0.6,
+      shards: 0.0,
+      shardScale: 5.0,
       colBase: '#1a1d36',
       colA: '#7c3aed',
       colB: '#2563eb',
@@ -569,8 +621,28 @@
         ripples: 0.20, rippleFreq: 8, warp: 1.25, speed: 0.60,
         glitter: 0.25, glitterSize: 0.05, twinkle: 0.6,
         colBase: '#1f1018', colA: '#e11d48', colB: '#ea580c', colAccent: '#fbbf24'
+      },
+      // Irregular datamosh blocks over faceted shards and broad two-tone light
+      moshDusk: {
+        shape: 0, scale: 16, shapeMix: 0.0, gap: 0.0, blobs: 1.35,
+        ripples: 0.0, rippleFreq: 14, warp: 0.35, speed: 0.35,
+        glitter: 0.45, glitterSize: 0.02, twinkle: 0.5, glint: 0.0, vignette: 0.55,
+        glitch: 0.6, glitchDisp: 0.8, glitchSize: 7, glitchStretch: 2.0, glitchRate: 0.6,
+        shards: 0.9, shardScale: 5,
+        colBase: '#3a2a2e', colA: '#f0643c', colB: '#3fb5a8', colAccent: '#ffb58a'
+      },
+      moshViolet: {
+        shape: 0, scale: 16, shapeMix: 0.0, gap: 0.0, blobs: 1.3,
+        ripples: 0.0, rippleFreq: 14, warp: 0.4, speed: 0.3,
+        glitter: 0.35, glitterSize: 0.02, twinkle: 0.5, glint: 0.0, vignette: 0.45,
+        glitch: 0.55, glitchDisp: 0.9, glitchSize: 6, glitchStretch: 2.4, glitchRate: 0.5,
+        shards: 0.8, shardScale: 4.5,
+        colBase: '#3b2a6b', colA: '#c04df0', colB: '#1e90ff', colAccent: '#ff7ae0'
       }
     };
+    // Values the original six presets don't set (so new layers switch off when loading them)
+    const PRESET_BASE = { glint: 1.0, vignette: 0.0, glitch: 0.0, glitchDisp: 0.8, glitchSize: 7,
+      glitchStretch: 2.0, glitchRate: 0.6, shards: 0.0, shardScale: 5 };
 
     const vsSource = `
       attribute vec2 a_pos;
@@ -598,6 +670,15 @@
       uniform float u_glitter;
       uniform float u_glitterSize;
       uniform float u_twinkle;
+      uniform float u_glint;
+      uniform float u_vignette;
+      uniform float u_glitch;
+      uniform float u_glitchDisp;
+      uniform float u_glitchSize;
+      uniform float u_glitchStretch;
+      uniform float u_glitchRate;
+      uniform float u_shards;
+      uniform float u_shardScale;
 
       uniform vec3 u_colBase;
       uniform vec3 u_colA;
@@ -664,7 +745,38 @@
         float core = smoothstep(u_glitterSize, u_glitterSize * 0.1, d);
 
         float blink = pow(0.5 + 0.5 * sin(u_time * 3.0 * u_twinkle + rnd.y * 6.2831), 2.0);
-        return (core + star * 0.6) * blink * step(0.62, rnd.x);
+        return (core + star * 0.6 * u_glint) * blink * step(0.62, rnd.x);
+      }
+
+      // Faceted shard texture: Voronoi cells, each shaded by its own random light direction,
+      // which gives the angular crumpled-glass / crystal look under the glitch blocks
+      float shardTex(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        float md = 8.0;
+        vec2 mr = vec2(0.0);
+        vec2 mid = vec2(0.0);
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec2 g = vec2(float(x), float(y));
+            vec2 r = g + hash2(i + g) - f;
+            float d = dot(r, r);
+            if (d < md) { md = d; mr = r; mid = i + g; }
+          }
+        }
+        vec2 dir = normalize(hash2(mid + 3.1) - 0.5 + 0.0001);
+        return 0.5 + dot(-mr, dir) * 0.8 + (hash(mid + 7.7) - 0.5) * 0.45;
+      }
+
+      // One layer of irregular blocks: a random subset of (possibly stretched) cells, clustered in
+      // patches by low-frequency noise, each carrying a random displacement. Returns xy offset, z mask.
+      vec3 blockLayer(vec2 p, vec2 sc, float seed, float tick) {
+        vec2 id = floor(p * sc);
+        float r = hash(id + seed + tick * 7.13);
+        float region = noise(id / sc * 2.0 + seed + tick * 0.37);
+        float on = step(1.0 - u_glitch * 0.8, r) * smoothstep(0.46, 0.6, region);
+        vec2 o = hash2(id + seed * 2.3 + tick * 1.7) - 0.5;
+        return vec3(o * on, on);
       }
 
       void main() {
@@ -722,18 +834,46 @@
         float rippleVal = ((wave1 * 0.7 + wave2 * 0.3) * 0.5 + 0.5);
         field = mix(field, rippleVal, u_ripples * 0.55);
 
-        // Moving Organic Blobs
+        // Irregular glitch blocks (datamosh): several block sizes and aspect ratios,
+        // reshuffled in steps over time. Blocks shift the content underneath them.
+        vec2 gOff = vec2(0.0);
+        float gMask = 0.0;
+        float gTint = 0.0;
+        if (u_glitch > 0.0) {
+          float tick = floor(u_time * u_glitchRate);
+          float s = u_glitchSize;
+          float k = u_glitchStretch;
+          vec3 l1 = blockLayer(p, vec2(s, s * k), 1.0, tick);                  // wide bars
+          vec3 l2 = blockLayer(p, vec2(s * 1.9 * k, s * 1.9), 13.0, tick);     // tall slivers
+          vec3 l3 = blockLayer(p, vec2(s * 0.45, s * 0.6), 29.0, tick);        // big slabs
+          vec3 l4 = blockLayer(p, vec2(s * 4.2), 47.0, tick);                  // pixel clusters
+          gOff = l1.xy + l2.xy * 0.6 + l3.xy * 1.4 + l4.xy * 0.15;
+          gMask = max(max(l1.z, l2.z), max(l3.z, l4.z * 0.5));
+          gTint = (hash(floor(p * vec2(s, s * k)) + tick) - 0.5) * l1.z
+                + (hash(floor(p * s * 0.45) + tick + 5.0) - 0.5) * l3.z;
+        }
+
+        // Moving Organic Blobs (sampled through the block offset, so colour breaks at block edges)
+        vec2 uvB = uv + gOff * u_glitchDisp * 0.03;
         vec2 b1Pos = vec2(0.28 + sin(u_time * 0.25) * 0.14, 0.40 + cos(u_time * 0.2) * 0.12);
         vec2 b2Pos = vec2(0.75 + cos(u_time * 0.22) * 0.14, 0.62 + sin(u_time * 0.18) * 0.12);
-        float blob1 = smoothstep(0.85, 0.05, length(uv - b1Pos));
-        float blob2 = smoothstep(0.85, 0.05, length(uv - b2Pos));
+        float blob1 = smoothstep(0.85, 0.05, length(uvB - b1Pos));
+        float blob2 = smoothstep(0.85, 0.05, length(uvB - b2Pos));
 
         vec3 color = u_colBase;
-        color = mix(color, u_colA, blob1 * 0.85 * u_blobs);
-        color = mix(color, u_colB, blob2 * 0.85 * u_blobs);
+        color = mix(color, u_colA, clamp(blob1 * 0.85 * u_blobs, 0.0, 1.0));
+        color = mix(color, u_colB, clamp(blob2 * 0.85 * u_blobs, 0.0, 1.0));
 
         // Apply geometric & ripple relief
         color += (field - 0.42) * 0.38;
+
+        // Faceted shards, displaced inside the glitch blocks
+        if (u_shards > 0.0) {
+          vec2 tp = wp * u_shardScale + gOff * u_glitchDisp * 2.5;
+          float tex = shardTex(tp) * 0.75 + fbm(tp * 0.35) * 0.25;
+          color += (tex - 0.5) * u_shards * 0.16;
+        }
+        color += gTint * u_glitch * 0.045;
 
         // Lower-center radiant bloom
         float glow = smoothstep(0.65, 0.0, length((uv - vec2(0.48, 0.22)) * vec2(1.0, 1.35)));
@@ -743,6 +883,10 @@
         float g1 = glitterLayer(p, 11.0, 0.7);
         float g2 = glitterLayer(p + 3.7, 21.0, 1.2);
         color += mix(vec3(1.0), u_colAccent, 0.35) * (g1 * 0.7 + g2 * 0.5) * u_glitter;
+
+        // Darker floor + soft edges
+        float vig = smoothstep(0.55, 0.0, uv.y) * 0.55 + smoothstep(0.45, 0.85, length(uv - 0.5)) * 0.35;
+        color *= 1.0 - u_vignette * vig;
 
         gl_FragColor = vec4(color, 1.0);
       }
@@ -781,7 +925,8 @@
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
     const uniformNames = ['res', 'time', 'mouse', 'shape', 'scale', 'shapeMix', 'gap', 'blobs', 'ripples',
-      'rippleFreq', 'warp', 'glitter', 'glitterSize', 'twinkle', 'colBase', 'colA', 'colB', 'colAccent'];
+      'rippleFreq', 'warp', 'glitter', 'glitterSize', 'twinkle', 'colBase', 'colA', 'colB', 'colAccent',
+      'glint', 'vignette', 'glitch', 'glitchDisp', 'glitchSize', 'glitchStretch', 'glitchRate', 'shards', 'shardScale'];
     const u = {};
     uniformNames.forEach(n => { u[n] = gl.getUniformLocation(prog, 'u_' + n); });
 
@@ -804,9 +949,11 @@
     }, { passive: true });
 
     // Bind inputs
-    const numericIds = ['scale', 'shapeMix', 'gap', 'blobs', 'ripples', 'rippleFreq', 'warp', 'speed', 'glitter', 'glitterSize', 'twinkle', 'dpr'];
+    const numericIds = ['scale', 'shapeMix', 'gap', 'blobs', 'ripples', 'rippleFreq', 'warp', 'speed', 'glitter', 'glitterSize', 'twinkle', 'dpr',
+      'glint', 'vignette', 'glitch', 'glitchDisp', 'glitchSize', 'glitchStretch', 'glitchRate', 'shards', 'shardScale'];
     // Decimal places shown in each label (follows the slider's step)
-    const decimals = { scale: 0, rippleFreq: 0, glitterSize: 3, twinkle: 1 };
+    const decimals = { scale: 0, rippleFreq: 0, glitterSize: 3, twinkle: 1,
+      glitchSize: 1, glitchStretch: 1, glitchRate: 1, shardScale: 1 };
     numericIds.forEach(id => {
       document.getElementById(id).addEventListener('input', e => {
         state[id] = parseFloat(e.target.value);
@@ -829,7 +976,7 @@
     }
 
     function loadPreset(name) {
-      Object.assign(state, PRESETS[name]);
+      Object.assign(state, PRESET_BASE, PRESETS[name]);
       syncUI();
       resize();
     }
@@ -845,6 +992,9 @@
       state.rippleFreq = Math.floor(8 + Math.random() * 24);
       state.warp = +(Math.random() * 1.1).toFixed(2);
       state.glitter = +(Math.random() * 1.2).toFixed(2);
+      state.glitch = Math.random() > 0.5 ? +(0.3 + Math.random() * 0.5).toFixed(2) : 0;
+      state.shards = state.glitch ? +(0.4 + Math.random() * 0.7).toFixed(2) : 0;
+      state.glitchStretch = +(1 + Math.random() * 3).toFixed(1);
       state.colBase = '#121526';
       state.colA = randHex();
       state.colB = randHex();
@@ -927,6 +1077,8 @@
       gl.uniform1f(u.glitter, state.glitter);
       gl.uniform1f(u.glitterSize, state.glitterSize);
       gl.uniform1f(u.twinkle, state.twinkle);
+      ['glint', 'vignette', 'glitch', 'glitchDisp', 'glitchSize', 'glitchStretch', 'glitchRate', 'shards', 'shardScale']
+        .forEach(k => gl.uniform1f(u[k], state[k]));
 
       gl.uniform3fv(u.colBase, hexToRgb(state.colBase));
       gl.uniform3fv(u.colA, hexToRgb(state.colA));
